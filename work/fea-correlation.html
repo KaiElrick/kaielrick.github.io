@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faster Design Iteration with Correlated FEA | Kai Elrick</title>
+  <meta name="description" content="Correlating a simplified SolidWorks FEA model against Abaqus, then using it to iterate seven concepts across two differential cases, cutting high-stress areas enough to allow a cheaper material.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kaielrick.github.io/work/fea-correlation.html">
+  <meta property="og:image" content="https://kaielrick.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kai Elrick, Mechatronics and Design Engineer: From first principles to tested hardware.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">KE</span>Kai Elrick</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#work" aria-current="page">Work</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#education">Education</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a class="btn btn-ghost btn-sm" href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">← All work</a>
+        <span class="eyebrow">Linamar / McLaren Engineering · 2025</span>
+        <h1>Faster Design Iteration with Correlated FEA</h1>
+        <p class="cs-lede">Our detailed Abaqus FEA of differential cases was accurate but slow to turn around, too slow to try many design ideas. I showed that a simplified SolidWorks model found the same problem areas, then used it to iterate seven concepts across two differentials. The final designs cut the high-stress areas enough to allow a cheaper material.</p>
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Design engineer, FEA &amp; iteration</dd></div>
+          <div><dt>Scope</dt><dd>2 differential cases, 7 concepts</dd></div>
+          <div><dt>Load cases</dt><dd>Design and impact, up to 4 per variant</dd></div>
+          <div><dt>Tools</dt><dd>SolidWorks Simulation, checked against Abaqus</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap cs-body">
+      <aside class="cs-aside">
+        <div class="stats">
+          <div class="stat"><div class="stat-num">7</div><div class="stat-label">Design concepts evaluated</div></div>
+          <div class="stat"><div class="stat-num">2</div><div class="stat-label">Differential case variants improved</div></div>
+          <div class="stat"><div class="stat-num">↓ Cost</div><div class="stat-label">Stress reduction allowed a material downgrade</div></div>
+        </div>
+        <div class="subhead">Skills</div>
+        <ul class="tags">
+          <li class="tag">FEA</li><li class="tag">Model correlation</li><li class="tag">Design iteration</li>
+          <li class="tag">Castings</li><li class="tag">Cost reduction</li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <h2>The problem</h2>
+        <p>The existing stress results for these differential cases came from a colleague's detailed Abaqus model. They were accurate, but every design change meant waiting for another full run. That made it impractical to try more than a handful of ideas, and the cases had high-stress areas that needed real design work.</p>
+
+        <h2>Step 1: prove the fast model can be trusted</h2>
+        <p>I built a simplified model of the current revision in SolidWorks Simulation, with the same load cases, and compared it with the Abaqus results. SolidWorks flagged <strong>the same areas of concern</strong> and gave consistently <strong>higher, more conservative stresses</strong>.</p>
+        <p>That relationship is what made it useful. If a design change lowered the stress in SolidWorks, I could expect a roughly proportional drop from the Abaqus baseline. The absolute numbers didn't need to match.</p>
+
+        <div class="fig-row">
+          <figure class="cs-figure diagram">
+            <div class="fig-frame"><img src="../assets/img/fea-abaqus.jpg" alt="Abaqus stress plot of a differential case with probed values" width="700" height="712" loading="lazy"></div>
+            <figcaption>Fig. 1: Abaqus model (a colleague's study).</figcaption>
+          </figure>
+          <figure class="cs-figure diagram">
+            <div class="fig-frame"><img src="../assets/img/fea-solidworks.jpg" alt="SolidWorks stress plot of the same differential case, highlighting the same hotspots" width="900" height="678" loading="lazy"></div>
+            <figcaption>Fig. 2: My simplified SolidWorks model: same hotspots, more conservative values.</figcaption>
+          </figure>
+        </div>
+
+        <h2>Step 2: iterate quickly</h2>
+        <p>With a fast model I could trust, I ran <strong>seven concepts</strong> for the next revision of both differentials through every load case. I judged each one by how much material was left above yield under design loads, and above a higher threshold under impact loads.</p>
+        <ul>
+          <li>The changes targeted the <strong>bevel gear windows</strong>, the <strong>lightweighting pockets</strong> and the <strong>stiffness of the hub</strong>.</li>
+          <li>For every concept I recorded what got worse as well as what improved. Stress sometimes moved to the fillet between windows or built up around the cross-shaft hole, so the trade-offs were visible before choosing.</li>
+        </ul>
+
+        <div class="fig-row">
+          <figure class="cs-figure diagram">
+            <div class="fig-frame"><img src="../assets/img/fea-yield-before.png" alt="Wireframe of the case with red regions where stress exceeds yield, before the redesign" width="467" height="674" loading="lazy"></div>
+            <figcaption>Fig. 3: Material above yield (red), before the redesign.</figcaption>
+          </figure>
+          <figure class="cs-figure diagram">
+            <div class="fig-frame"><img src="../assets/img/fea-yield-after.png" alt="Wireframe of the redesigned case, where only small regions near the cross-shaft contact remain above yield" width="560" height="539" loading="lazy"></div>
+            <figcaption>Fig. 4: After. Most yielding away from the contact areas is gone.</figcaption>
+          </figure>
+        </div>
+
+        <h2>Result</h2>
+        <p>The chosen concepts removed most of the material above yield away from the contact areas, and lowered the high-stress areas enough that both cases could move to a <strong>cheaper material</strong>.</p>
+
+        <div class="callout">
+          <span class="eyebrow">What this shows</span>
+          <p>Knowing when a simpler model is good enough: correlate it against the high-fidelity one first, then use it to move fast and make cost-saving design decisions.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="wrap">
+      <a class="next" href="carbon-fin.html">
+        <div><span>Next project</span><strong>Recycled Carbon Fin &amp; Drilling Fixtures</strong></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="titleblock">
+        <div><span>Drawn by</span>K. Elrick</div>
+        <div><span>Title</span>Correlated FEA &amp; design iteration</div>
+        <div><span>Rev</span>A</div>
+        <div><span>Date</span>2026-10</div>
+        <div><span>Sheet</span>8 of 10</div>
+      </div>
+      <p class="footnote">Work examples describe my own contributions. Customer, program and supplier details are withheld.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

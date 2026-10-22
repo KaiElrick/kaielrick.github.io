@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Low-Cost NIR Spectrometer | Kai Elrick</title>
+  <meta name="description" content="A compressive-sensing near-infrared spectrometer for brain oxygenation monitoring, built for about 1% of the sensor cost of commercial systems. NSERC USRA, Western University.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kaielrick.github.io/work/nir-spectrometer.html">
+  <meta property="og:image" content="https://kaielrick.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kai Elrick, Mechatronics and Design Engineer: From first principles to tested hardware.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">KE</span>Kai Elrick</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#work" aria-current="page">Work</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#education">Education</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a class="btn btn-ghost btn-sm" href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">← All work</a>
+        <span class="eyebrow">Translational Biophotonics Lab, Western University · Summer 2023</span>
+        <h1>Low-Cost NIR Spectrometer for Brain Oxygenation</h1>
+        <p class="cs-lede">Near-infrared spectroscopy can monitor brain oxygen levels, but the detector arrays it relies on are expensive. I designed and built a prototype that swaps the array for a digital micromirror device and a single photodiode, cutting sensor cost by about 99%.</p>
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Student researcher</dd></div>
+          <div><dt>Funding</dt><dd>NSERC USRA, Frugal Biomedical Innovation</dd></div>
+          <div><dt>Hardware</dt><dd>DMD, photodiode, custom PCB, Arduino</dd></div>
+          <div><dt>Tools</dt><dd>Fusion Electronics, Arduino / C++</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap cs-figure-wrap">
+      <figure class="cs-figure diagram">
+        <div class="fig-frame"><img src="../assets/img/nir-pcb.png" alt="Top layer of the detector board: an Arduino Uno shield with the photodiode, an 8-pin ADC, two trimmer potentiometers and traces routed to the Arduino headers" width="967" height="907"></div>
+        <figcaption>Fig. 1: The detector board I designed, an Arduino Uno shield carrying the photodiode, a 12-bit I²C ADC and two trimmers. Rendered from the original Gerber files.</figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap cs-body">
+      <aside class="cs-aside">
+        <div class="stats">
+          <div class="stat"><div class="stat-num">~99%</div><div class="stat-label">Lower sensor cost than commercial systems</div></div>
+          <div class="stat"><div class="stat-num">1</div><div class="stat-label">Photodiode instead of a detector array</div></div>
+        </div>
+        <div class="subhead">Skills</div>
+        <ul class="tags">
+          <li class="tag">PCB design</li><li class="tag">Arduino / C++</li><li class="tag">Signal conditioning</li>
+          <li class="tag">Optics</li><li class="tag">Compressive sensing</li><li class="tag">Prototyping</li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <h2>The problem</h2>
+        <p>Oxygenated and deoxygenated blood absorb near-infrared light differently. A spectrometer that measures the light coming back through tissue can estimate oxygen levels in the brain without surgery. The catch is cost: conventional spectrometers use a multi-element detector array, which puts these systems out of reach where low-cost care matters most.</p>
+
+        <h2>The approach: compressive sensing</h2>
+        <p>Instead of measuring every wavelength at once with an array, the system measures many combinations of wavelengths, one after another, with a single detector, then works out the spectrum in software.</p>
+
+        <ol class="flow">
+          <li class="io"><span class="step">In</span><strong>Light</strong><span>Near-infrared light returning from the sample</span></li>
+          <li><span class="step">Optics</span><strong>Spread by wavelength</strong><span>The light is spread out by wavelength across the DMD</span></li>
+          <li><span class="step">DMD</span><strong>Digital micromirror device</strong><span>Each pattern of mirrors passes a different combination of wavelengths</span></li>
+          <li><span class="step">Detector board</span><strong>One photodiode</strong><span>Measures the total light for each pattern through a 12-bit ADC</span></li>
+          <li><span class="step">Arduino</span><strong>Synced sampling</strong><span>Reads the ADC each time the DMD signals a new pattern</span></li>
+          <li class="io"><span class="step">Out</span><strong>Spectrum</strong><span>Reconstructed in software from all the readings</span></li>
+        </ol>
+
+        <h2>What I built</h2>
+        <ul>
+          <li>Designed the <strong>detector board</strong> in Fusion Electronics as an Arduino Uno shield: the photodiode, a 12-bit I²C analog-to-digital converter and two trimmer potentiometers, with an earlier revision built around an SPI converter.</li>
+          <li>Programmed a <strong>dual-Arduino system</strong>: one generates the DMD patterns, the other samples the photodiode, kept in sync so every reading matches its pattern. The sampling firmware watches the DMD's trigger line and averages the ADC readings for each of the 512 patterns in a sequence before streaming them to the PC.</li>
+          <li>Built and aligned the prototype, characterized the detector against a power meter through a variable neutral-density filter, then <strong>validated it against known light sources</strong>.</li>
+        </ul>
+
+        <div class="callout">
+          <span class="eyebrow">What this shows</span>
+          <p>Taking a research idea to working hardware: electronics, firmware, optics and validation, with cost as a hard design constraint.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="wrap">
+      <a class="next" href="fea-correlation.html">
+        <div><span>Next project</span><strong>Faster Design Iteration with Correlated FEA</strong></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="titleblock">
+        <div><span>Drawn by</span>K. Elrick</div>
+        <div><span>Title</span>NIR spectrometer</div>
+        <div><span>Rev</span>A</div>
+        <div><span>Date</span>2026-10</div>
+        <div><span>Sheet</span>7 of 10</div>
+      </div>
+      <p class="footnote">Work examples describe my own contributions.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

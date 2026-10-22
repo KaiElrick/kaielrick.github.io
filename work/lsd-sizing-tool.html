@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Limited-Slip Differential Sizing Method | Kai Elrick</title>
+  <meta name="description" content="The team's first method and tool for sizing mechanical limited-slip differentials, including a new torque-to-turn formula, released as a company-wide engineering standard. Plus an internal cross-shaft stress calculator.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kaielrick.github.io/work/lsd-sizing-tool.html">
+  <meta property="og:image" content="https://kaielrick.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kai Elrick, Mechatronics and Design Engineer: From first principles to tested hardware.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">KE</span>Kai Elrick</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#work" aria-current="page">Work</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#education">Education</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a class="btn btn-ghost btn-sm" href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">← All work</a>
+        <span class="eyebrow">Linamar / McLaren Engineering · 2025–26</span>
+        <h1>Limited-Slip Differential Sizing Method</h1>
+        <p class="cs-lede">The team had no established method for sizing clutch-type limited-slip differentials, never mind a tool. I developed the method from first principles, including a new torque-to-turn formula that the published literature doesn't cover, and built it into a tool. Both were released as an official company-wide engineering standard.</p>
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Sole developer, method to release</dd></div>
+          <div><dt>Scope</dt><dd>Gears, clutch pack, torque bias, thermal</dd></div>
+          <div><dt>Status</dt><dd>Released engineering standard</dd></div>
+          <div><dt>Tools</dt><dd>Excel, VBA</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap cs-body">
+      <aside class="cs-aside">
+        <div class="stats">
+          <div class="stat"><div class="stat-num">1st</div><div class="stat-label">Established LSD sizing method on the team</div></div>
+          <div class="stat"><div class="stat-num">New</div><div class="stat-label">Torque-to-turn formula including gear separation force</div></div>
+          <div class="stat"><div class="stat-num">5</div><div class="stat-label">Published sources the method is built on and checked against</div></div>
+          <div class="stat"><div class="stat-num">Company-wide</div><div class="stat-label">Released as an engineering standard</div></div>
+        </div>
+        <div class="subhead">Skills</div>
+        <ul class="tags">
+          <li class="tag">Gear geometry</li><li class="tag">Clutch design</li><li class="tag">Thermal analysis</li>
+          <li class="tag">Excel / VBA</li><li class="tag">Technical documentation</li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <h2>The problem</h2>
+        <p>A mechanical limited-slip differential uses a clutch pack to resist the speed difference between the wheels, so torque goes to the wheel with grip. Customers were asking about them, but the team had no established method for the calculations, let alone a tool. Every inquiry meant working the problem out from scratch.</p>
+
+        <h2>What I built</h2>
+        <p>I started by benchmarking existing designs and the published theory, then built the method into a single Excel/VBA tool with a solver. Each step feeds the next:</p>
+
+        <ol class="flow">
+          <li class="io"><span class="step">Inputs</span><strong>Requirements</strong><span>Torque, packaging envelope, gear set, target bias</span></li>
+          <li><span class="step">Step 1</span><strong>Bevel gear geometry</strong><span>Gear dimensions and the thrust forces they produce under load</span></li>
+          <li><span class="step">Step 2</span><strong>Clutch pack sizing</strong><span>Friction radii, number of friction surfaces and spring preload, with separate models for new and worn-in plates; contact pressure and stack length checked against limits</span></li>
+          <li><span class="step">Step 3</span><strong>Torque bias &amp; torque-to-turn</strong><span>Predicted locking behaviour, including the clamping load from gear separation</span></li>
+          <li><span class="step">Step 4</span><strong>Thermal check</strong><span>Adiabatic temperature rise in the clutch pack during slip events</span></li>
+          <li class="io"><span class="step">Outputs</span><strong>A sized design</strong><span>Dimensions, predicted performance, pass/fail against limits</span></li>
+        </ol>
+
+        <figure class="cs-figure diagram">
+          <a class="fig-frame fig-zoom" href="../assets/img/lsd-tool.jpg" target="_blank" rel="noopener"><img src="../assets/img/lsd-tool.jpg" alt="The Initial Sizing sheet of the tool: project details, targets and constraints, gear set, friction material and test conditions as inputs; a Run Solver button; interim results and final outputs including friction radii, number of surfaces, torque bias ratio, torque-to-turn and preload" width="2000" height="776" loading="lazy"></a>
+          <figcaption>Fig. 1: The sizing sheet with example inputs. Inputs are along the top and results below; the solver picks the clutch pack. Click to enlarge.</figcaption>
+        </figure>
+        <h3>A new torque-to-turn formula</h3>
+        <p>Torque-to-turn, the torque needed to make the differential slip, is the number customers care about most. Under load, the bevel gears push apart, and that separating force adds clamp load to the clutch packs. None of the published papers I found included this in the torque-to-turn calculation.</p>
+        <p>I derived a new formula that does, informed by similar testing the team had done on open differentials, where the effect of gear separation showed up clearly. It's now part of the standard.</p>
+
+        <div class="callout">
+          <span class="eyebrow">Built on</span>
+          <p>IMechE C368/88 (Chocholek) · SAE 710610 (Haas &amp; Manwaring) · SAE 680582 (Dundore &amp; Schneider) · SAE J1086 · ANSI/AGMA 2005-D03, plus lessons learned from production programs.</p>
+        </div>
+
+        <h2>Making it a standard</h2>
+        <p>A tool only becomes a standard if other engineers can trust it. Alongside the workbook I wrote a calculation reference document that explains every equation and its source, with each derivation shown step by step, so the results can be checked and the tool maintained after I left. It went through the company's release process and is now an official engineering standard.</p>
+
+        <h2>A second tool: cross-shaft stress calculator</h2>
+        <p>I also built a quick-sizing tool for the cross shaft, the pin the pinion gears ride on and one of the first parts to fail in strength tests. From a handful of inputs (shaft diameter, gear sphere radius, case diameter, pinion bore length, number of pinions, and the design, impact and ultimate torques) it models the shaft in four-point bending inside the case. It reports bending and shear stress for every load case against internal best-practice limits, and compares the new design with past programs, with customer names hidden. A designer can size the cross shaft at quote stage in minutes. Unlike the sizing method, it wasn't released as a standard; it's an internal tool for our team.</p>
+
+        <figure class="cs-figure diagram">
+          <div class="fig-frame"><img src="../assets/img/cross-shaft-calculator.png" alt="Excel cross-shaft calculator with an inputs panel, a four-point bending stress table by load case, and a comparison table against past programs" width="1254" height="685" loading="lazy"></div>
+          <figcaption>Fig. 2: Cross-shaft calculator with example inputs. Internal limits are hidden.</figcaption>
+        </figure>
+        <div class="callout">
+          <span class="eyebrow">What this shows</span>
+          <p>Taking a problem with no in-house method, working it out from first principles, and delivering something documented and reliable enough for other engineers to adopt.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="wrap">
+      <a class="next" href="seizure-doe.html">
+        <div><span>Next project</span><strong>Seizure Test Program: 4 Phases, 76 Samples</strong></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="titleblock">
+        <div><span>Drawn by</span>K. Elrick</div>
+        <div><span>Title</span>LSD sizing tool</div>
+        <div><span>Rev</span>A</div>
+        <div><span>Date</span>2026-10</div>
+        <div><span>Sheet</span>3 of 10</div>
+      </div>
+      <p class="footnote">Work examples describe my own contributions. Customer, program and supplier details are withheld.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

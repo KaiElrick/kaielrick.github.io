@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gear Mesh Position &amp; Test Scatter | Kai Elrick</title>
+  <meta name="description" content="Tracing high scatter in static differential ultimate-strength test results to bevel gear mesh position, and what it means for design limits and FEA.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kaielrick.github.io/work/gear-mesh-analysis.html">
+  <meta property="og:image" content="https://kaielrick.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kai Elrick, Mechatronics and Design Engineer: From first principles to tested hardware.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">KE</span>Kai Elrick</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#work" aria-current="page">Work</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#education">Education</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a class="btn btn-ghost btn-sm" href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">← All work</a>
+        <span class="eyebrow">Linamar / McLaren Engineering · 2025–26</span>
+        <h1>Why Identical Differentials Failed at Different Torques</h1>
+        <p class="cs-lede">On one production program, differentials built to the same drawing failed static ultimate-strength tests at widely different torques, and too many missed the requirement. I traced the scatter to something the test couldn't control: where the bevel gears happened to be in mesh when they failed.</p>
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Sole investigator &amp; author</dd></div>
+          <div><dt>Methods</dt><dd>Gear contact modelling, test data, existing FEA</dd></div>
+          <div><dt>Output</dt><dd>Lessons-learned &amp; training document</dd></div>
+          <div><dt>Tools</dt><dd>Python</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap cs-figure-wrap">
+      <figure class="cs-figure diagram">
+        <div class="fig-frame"><img src="../assets/img/gear-mesh-states.png" alt="Eight plots of single and double tooth contact for each gear pair in a 4-pinion differential, plus a total, next to a colour-coded model showing two mesh positions" width="1193" height="441"></div>
+        <figcaption>Fig. 1: Contact state of all eight gear pairs as the differential case rotates. Together they alternate between 0% and 25% of pairs in double contact.</figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap cs-body">
+      <aside class="cs-aside">
+        <div class="stats">
+          <div class="stat"><div class="stat-num">0% or 25%</div><div class="stat-label">Share of gear pairs in double contact at any moment</div></div>
+          <div class="stat"><div class="stat-num">Up to ~50%</div><div class="stat-label">Change in gear root bending stress with mesh position (colleague's FEA)</div></div>
+        </div>
+        <div class="subhead">Skills</div>
+        <ul class="tags">
+          <li class="tag">Gear contact</li><li class="tag">Failure analysis</li><li class="tag">Python</li>
+          <li class="tag">Test data analysis</li><li class="tag">Technical writing</li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <h2>The problem</h2>
+        <p>This was a <strong>static</strong> ultimate torsional strength test, not a dynamic one: the gears don't roll through mesh as they would in a running differential. Torque is ramped up on a stationary unit until something breaks, so the gears stay close to whatever mesh position they started in. The requirement was a multiple of design torque. Samples that should have been identical were failing across a wide range of torques, so many didn't pass.</p>
+
+        <h2>The investigation</h2>
+        <p>A 4-pinion open differential has eight bevel gear pairs in mesh. As it rotates, each pair alternates between one tooth in contact and two, depending on the gear set's contact ratio. I modelled the contact state of every pair against case rotation and found a simple pattern: for typical contact ratios (below 1.5), the differential always has <strong>either 0% or 25% of its gear pairs in double contact</strong>.</p>
+        <ul>
+          <li>During an ultimate test the differential and shafts twist, so the gear mesh position changes as the torque ramps.</li>
+          <li>An Abaqus FEA study a colleague had run for a customer showed that mesh position can change gear root bending stress by <strong>up to about 50%</strong>. I used it to connect the contact pattern to the test results.</li>
+          <li>Teeth also deform under load and the contact ratio grows, so the exact double-contact window at failure is unknown. Controlling the starting mesh position in a test isn't practical either.</li>
+        </ul>
+        <p>Together, that means the same gear set can fail at a much higher torque if it happens to be in a favourable mesh position at the critical moment.</p>
+
+        <figure class="cs-figure diagram">
+          <div class="fig-frame"><img src="../assets/img/gear-mesh-failure.png" alt="Diagram: torque ramps with housing rotation while total contact pairs step between 8 and 12; failure points shift depending on the contact state" width="1279" height="642" loading="lazy"></div>
+          <figcaption>Fig. 2: How mesh position turns into test scatter. As torque ramps, contact steps between 8 and 12 pairs, and deformation can extend the double-contact window before failure.</figcaption>
+        </figure>
+
+        <h2>The key insight</h2>
+        <p>How much the results scatter depends on <strong>which part fails first</strong>. If the gears are the weakest link, results vary widely, because gear stress depends on mesh position. If the differential case or cross shaft fails first, results are much more consistent, because those parts don't care where the gears are in mesh.</p>
+
+        <h2>What changed</h2>
+        <ul>
+          <li>Wrote a lessons-learned and training document for the design team.</li>
+          <li>Showed that the existing gear stress design limit was supported by limited test data, and recommended a more conservative limit until more data was available, especially for customers with demanding ultimate-test and reliability requirements.</li>
+          <li>Recommended that FEA account for the worst-case mesh position instead of a single nominal one.</li>
+        </ul>
+
+        <div class="callout">
+          <span class="eyebrow">What this shows</span>
+          <p>Treating test scatter as a signal rather than noise: finding the physical mechanism, checking it against FEA and test data, and turning it into guidance the team can use.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="wrap">
+      <a class="next" href="nir-spectrometer.html">
+        <div><span>Next project</span><strong>Low-Cost NIR Spectrometer</strong></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="titleblock">
+        <div><span>Drawn by</span>K. Elrick</div>
+        <div><span>Title</span>Gear mesh position &amp; test scatter</div>
+        <div><span>Rev</span>A</div>
+        <div><span>Date</span>2026-10</div>
+        <div><span>Sheet</span>6 of 10</div>
+      </div>
+      <p class="footnote">Work examples describe my own contributions. Customer, program and supplier details are withheld.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

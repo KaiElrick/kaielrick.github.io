@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seizure Test Program | Kai Elrick</title>
+  <meta name="description" content="A 4-phase, 76-sample DOE that traced a differential seizure failure to its root cause and replaced a costly heat-treatment fix with a cost-neutral bore geometry change, saving about 20% per unit.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kaielrick.github.io/work/seizure-doe.html">
+  <meta property="og:image" content="https://kaielrick.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kai Elrick, Mechatronics and Design Engineer: From first principles to tested hardware.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">KE</span>Kai Elrick</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#work" aria-current="page">Work</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#education">Education</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a class="btn btn-ghost btn-sm" href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">← All work</a>
+        <span class="eyebrow">Linamar / McLaren Engineering · 2025–26</span>
+        <h1>Seizure Test Program: 4 Phases, 76 Samples</h1>
+        <p class="cs-lede">A differential we were proposing had to pass an aggressive seizure requirement, and the known fix was an expensive heat treatment. I led a four-phase, 76-sample DOE that traced the root cause and found a bore geometry change that passed at no added cost, saving about 20% per unit.</p>
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Test program lead</dd></div>
+          <div><dt>Scale</dt><dd>4 phases, 76 samples</dd></div>
+          <div><dt>Suppliers</dt><dd>5+ international</dd></div>
+          <div><dt>Deliverables</dt><dd>Test requisitions, cost matrices, customer reports</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap cs-body">
+      <aside class="cs-aside">
+        <div class="stats">
+          <div class="stat"><div class="stat-num">~20%</div><div class="stat-label">Per-unit cost saving vs. the heat-treatment fix</div></div>
+          <div class="stat"><div class="stat-num">76</div><div class="stat-label">Samples tested</div></div>
+          <div class="stat"><div class="stat-num">5</div><div class="stat-label">Design variables isolated</div></div>
+        </div>
+        <div class="subhead">Skills</div>
+        <ul class="tags">
+          <li class="tag">DOE</li><li class="tag">Test planning</li><li class="tag">Failure analysis</li>
+          <li class="tag">Supplier coordination</li><li class="tag">Cost analysis</li><li class="tag">Technical reporting</li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <h2>The problem</h2>
+        <p>Our proposal used fewer pinion gears than the incumbent design, which saved cost and weight but made an already aggressive seizure test harder to pass. The test runs the differential under severe load and speed difference, and the internal sliding surfaces must not scuff and lock up. The baseline design passed only some of the time. The standard production fix, heat-treating the differential case, passed reliably but added significant cost to every unit.</p>
+        <p>New-design hardware wasn't available yet, so we used a similar production differential as a <strong>surrogate</strong> to find out which changes mattered before committing to the new design.</p>
+
+        <h2>Why bench tests weren't enough</h2>
+        <p>Before the DOE, I led the analysis of a bench tribology study (ASTM G133 reciprocating wear) that compared cross-shaft coatings from several suppliers. I built a weighted ranking across friction, wear, hardness and modulus. The ranking found useful trends, but it couldn't reliably predict seizure in a real differential. That finding is what made the case for full surrogate testing, and the surrogate tests later proved it: the coating that ranked best on the bench made no difference in the real part.</p>
+
+        <h2>The program</h2>
+        <ol class="phases">
+          <li>
+            <span class="phase-id">PHASE 1</span>
+            <h4>Baseline</h4>
+            <p>Tested the baseline design to the requirement, with controlled lubrication protocols, to establish how it fails.</p>
+            <span class="result fail">Inconsistent</span>
+          </li>
+          <li>
+            <span class="phase-id">PHASE 2</span>
+            <h4>Standard fixes</h4>
+            <p>Evaluated production-available fixes: cross-shaft coatings and case heat treatment.</p>
+            <span class="result mixed">Passed, high cost</span>
+          </li>
+          <li>
+            <span class="phase-id">PHASE 3</span>
+            <h4>Full DOE</h4>
+            <p>Varied coating, washer material, gear geometry and lubrication to find lower-cost combinations.</p>
+            <span class="result pass">Low-cost candidates</span>
+          </li>
+          <li>
+            <span class="phase-id">PHASE 4</span>
+            <h4>Reliability</h4>
+            <p>Ran extended testing on the best low-cost solutions, to five times the requirement, to prove they were repeatable.</p>
+            <span class="result pass">Confirmed</span>
+          </li>
+        </ol>
+
+        <p>The five variables were case surface treatment, cross-shaft coating, pinion gear geometry, washer material and lubrication protocol. I owned the program end to end:</p>
+        <ul>
+          <li>Designed the test plan and the matrix for each phase</li>
+          <li>Coordinated procurement of prototype parts across 5+ international suppliers</li>
+          <li>Serialized samples so every result traced back to its exact configuration</li>
+          <li>Wrote the test requisitions for the lab</li>
+          <li>Built the cost matrix comparing each solution against the heat-treatment baseline</li>
+          <li>Analyzed results and wrote the internal summaries and customer reports</li>
+        </ul>
+
+        <h2>Finding the root cause</h2>
+        <p>Tear-downs pointed to the root cause. The spherical washers were scoring the soft, untreated differential case. The displaced material then got trapped between the cross shaft and the pinion gear bore, where it built up until the joint seized. Every fix that worked either stopped that scoring or stopped the debris from causing damage at the bore.</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>Surrogate test results by option. Extended testing ran to 5× the requirement.</caption>
+            <thead>
+              <tr><th scope="col">Option</th><th scope="col">Relative cost</th><th scope="col">Passed requirement</th><th scope="col">Passed 5×</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Baseline</th><td>$</td><td class="bad">3 of 6</td><td>–</td></tr>
+              <tr class="win"><th scope="row">Crowned pinion bore</th><td>$ <span class="note">cost-neutral</span></td><td class="good">3 of 3</td><td class="good">6 of 6</td></tr>
+              <tr><th scope="row">Specialty washer coating</th><td>$$–$$$</td><td class="good">3 of 3</td><td class="bad">1 of 3</td></tr>
+              <tr><th scope="row">Case heat treatment</th><td>$$$$</td><td class="good">3 of 3</td><td class="good">3 of 3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Several cross-shaft options made no difference compared with the baseline: a premium coating, an improved surface finish and a revised lubrication-flat design.</p>
+
+        <h2>Result</h2>
+        <p>The winner was a <strong>controlled crowning profile on the pinion gear bore</strong>. Crowning spreads the contact along the bore instead of concentrating it at the edges, and FEA showed it roughly halved contact stress at the test torque, with only a small increase in cross-shaft bending stress. It was the only reliable fix that added no cost: the bore already needed a hard-turning operation, so crowning it costs nothing extra. Choosing it over the heat treatment saved about 20% per unit.</p>
+
+        <div class="fig-row">
+          <figure class="cs-figure">
+            <img src="../assets/img/scoring-straight.jpg" alt="Cross shaft from a failed straight-bore sample with heavy scoring concentrated in one band" width="301" height="302" loading="lazy">
+            <figcaption>Fig. 1: Straight bore, failed sample. Heavy scoring concentrated at the bore edge.</figcaption>
+          </figure>
+          <figure class="cs-figure">
+            <img src="../assets/img/scoring-crowned.jpg" alt="Cross shaft from a crowned-bore sample with light scoring spread along its length" width="339" height="342" loading="lazy">
+            <figcaption>Fig. 2: Crowned bore, passed. Light scoring spread evenly along the bore.</figcaption>
+          </figure>
+        </div>
+
+        <div class="callout">
+          <span class="eyebrow">What this shows</span>
+          <p>Running a test program from plan to decision: sourcing the hardware, keeping traceability across 76 samples, finding the root cause, and choosing the fix on cost as well as performance.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="wrap">
+      <a class="next" href="battery-validation.html">
+        <div><span>Next project</span><strong>Validating an Industrial Battery</strong></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="titleblock">
+        <div><span>Drawn by</span>K. Elrick</div>
+        <div><span>Title</span>Seizure test program</div>
+        <div><span>Rev</span>A</div>
+        <div><span>Date</span>2026-10</div>
+        <div><span>Sheet</span>4 of 10</div>
+      </div>
+      <p class="footnote">Work examples describe my own contributions. Customer, program and supplier details are withheld.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recycled Carbon Fin &amp; Drilling Fixtures | Kai Elrick</title>
+  <meta name="description" content="A compression-molded carbon-fiber fin made from reclaimed offcuts, and drilling fixtures that made parts interchangeable. Fluidesign Composites co-op, 2024.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kaielrick.github.io/work/carbon-fin.html">
+  <meta property="og:image" content="https://kaielrick.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kai Elrick, Mechatronics and Design Engineer: From first principles to tested hardware.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">KE</span>Kai Elrick</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#work" aria-current="page">Work</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#education">Education</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a class="btn btn-ghost btn-sm" href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">← All work</a>
+        <span class="eyebrow">Fluidesign Composites Inc. · May – Aug 2024</span>
+        <h1>Recycled Carbon Fin &amp; Drilling Fixtures</h1>
+        <p class="cs-lede">Two projects from a co-op at a carbon-fiber rowing shell builder, both from a review I wrote of the shop's production process. The first was a compression-molded fin made from offcuts that would otherwise be thrown away. The second was a set of drilling fixtures that made riggers interchangeable between boats and saved several labour hours per unit.</p>
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Product &amp; tooling engineer (co-op)</dd></div>
+          <div><dt>Process</dt><dd>Compression molding, wet layup, drilling</dd></div>
+          <div><dt>Prototyping</dt><dd>3D-printed molds and jigs</dd></div>
+          <div><dt>Tools</dt><dd>SolidWorks</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap cs-figure-wrap">
+      <figure class="cs-figure natural">
+        <img src="../assets/img/fin-forged.jpg" alt="Compression-molded carbon-fiber fin showing the marbled pattern of chopped offcuts, with mounting holes along the base" width="1300" height="1033">
+        <figcaption>Fig. 1: Compression-molded fin made from chopped offcuts. The marbled pattern is the reclaimed fiber.</figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap cs-body">
+      <aside class="cs-aside">
+        <div class="stats">
+          <div class="stat"><div class="stat-num">4</div><div class="stat-label">Mold revisions to a repeatable fin</div></div>
+          <div class="stat"><div class="stat-num">~1 mm</div><div class="stat-label">Hole accuracy needed for riggers to fit their rails</div></div>
+          <div class="stat"><div class="stat-num">Hours</div><div class="stat-label">Of labour saved per unit by the fixtures</div></div>
+        </div>
+        <div class="subhead">Skills</div>
+        <ul class="tags">
+          <li class="tag">Composites</li><li class="tag">Mold design</li><li class="tag">Fixture design</li>
+          <li class="tag">3D printing</li><li class="tag">DFM</li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <h2>Where the projects came from</h2>
+        <p>The shop builds its boats largely by hand. Early in the term I wrote a review of the whole production process, from design files to the finish shop, listing where time and accuracy were being lost: no CAD or version history for existing designs, no datums to measure from, measuring by tape to about ±1 mm, and hardware holes placed by eye that had moved between builds. The fixtures and the fin came out of that review, along with SOP and project-report templates and a longer-term plan for bringing in CNC machining.</p>
+
+        <h2>1 · A fin made from scrap</h2>
+        <p>Layup leaves offcuts of carbon fiber that usually end up as waste. I proposed shredding them into "forged" carbon and compression-molding a new fin from it, which would also update the look of the aluminum fins then in use. The fin had to be no heavier than the aluminum one, stiff enough not to warp, close to the current size and shape, and symmetrical so the boat still runs straight.</p>
+        <ul>
+          <li><strong>Fin and mold:</strong> modelled a hydrofoil-section fin in SolidWorks, then a 3-piece mold around it with dowel alignment, 1–1.5° of draft, small gaps for excess resin to escape, and a deep overlap between cavity and plunger to hold the loose fiber before it's compressed. Chamfers and knock-out holes make demolding easier.</li>
+          <li><strong>Printed tooling:</strong> the molds were 3D-printed rather than machined, so each change took a day instead of a tooling order.</li>
+          <li><strong>Molding:</strong> chopped offcuts and resin are pressed in the mold and left to cure, then the fin is sanded, post-cured and clearcoated like any other part.</li>
+        </ul>
+
+        <div class="fig-row three">
+          <figure class="cs-figure diagram">
+            <div class="fig-frame"><img src="../assets/img/fl-fin-cad.png" alt="CAD model of the hydrofoil-section fin" width="800" height="785" loading="lazy"></div>
+            <figcaption>Fig. 2: The fin.</figcaption>
+          </figure>
+          <figure class="cs-figure diagram">
+            <div class="fig-frame"><img src="../assets/img/fl-fin-mold-bottom.png" alt="CAD model of the mold base: a triangular cavity with dowel holes at the corners" width="800" height="772" loading="lazy"></div>
+            <figcaption>Fig. 3: Mold base, with dowel holes for alignment.</figcaption>
+          </figure>
+          <figure class="cs-figure diagram">
+            <div class="fig-frame"><img src="../assets/img/fl-fin-mold-plunger.png" alt="CAD model of the mold plunger that presses into the cavity" width="800" height="812" loading="lazy"></div>
+            <figcaption>Fig. 4: Plunger, which compresses the fiber.</figcaption>
+          </figure>
+        </div>
+
+        <figure class="cs-figure">
+          <img src="../assets/img/fin-2.jpg" alt="A second carbon fin with a glossy woven surface and orange fibers, on a forged-carbon base strip" width="1100" height="978" loading="lazy">
+          <figcaption>Fig. 5: A forged-fiber fin prototype after clearcoat and paint.</figcaption>
+        </figure>
+
+        <h3>Four mold revisions</h3>
+        <p>Most of the work was making the process repeatable. Each problem fed the next mold revision:</p>
+        <div class="table-wrap">
+          <table class="data-table wrap-cells">
+            <thead>
+              <tr><th scope="col">Problem</th><th scope="col">Change</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">PLA mold deformed during cure</th><td>Reprinted in PETG, which holds its shape at higher temperature</td></tr>
+              <tr><th scope="row">Mold wouldn't separate</th><td>Careful multi-coat release prep, plus pry and knock-out features</td></tr>
+              <tr><th scope="row">First fin didn't cure</th><td>Likely the hardener ratio, so the written process weighs out resin and fiber for every layup</td></tr>
+              <tr><th scope="row">Wax release left flecks in the surface</th><td>Recommended a liquid release agent</td></tr>
+              <tr><th scope="row">Parting line still visible after sanding</th><td>Tried new split lines: two pieces with an ejection dowel, or three split along the part edge</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The first viable fin came out in mid-July, about five weeks after the first mold. I wrote the process and lessons up as a project report so the shop could carry the fin on to production after my term ended.</p>
+
+        <h2>2 · Drilling fixtures</h2>
+        <p>Rigger and hardware holes were being marked and drilled by hand on each boat, after clearcoat. Riggers were effectively matched to the boat they were drilled with, hole positions had drifted between builds, and drilling a finished boat risked damaging it.</p>
+
+        <h3>A fixture molded from the part itself</h3>
+        <p>The new carbon single-scull rigger has an organic shape with no flat or square features to locate from, and it had to bolt to the same rails as the aluminum riggers to within about 1 mm. Instead of building complex fixturing, I laid up a carbon faceplate directly over a finished rigger, so it fits that shape exactly, and mounted drill bushings at the hole positions.</p>
+        <ul>
+          <li>Set the hole pattern on a master rigger first, using a 3D-printed jig to keep the pilot holes square. Each hole was drilled undersize and pinned before the next so nothing could shift, then opened up on the drill press and test-fitted on a boat.</li>
+          <li>Back-drilled the proven holes through the faceplate to locate its bushings.</li>
+          <li>Lessons: the faceplate fit so tightly it needed wedges to remove, so fewer plies or a peel-ply spacer would help, and the wet layup had to be sanded flat before the bushings could be mounted.</li>
+        </ul>
+
+        <figure class="cs-figure diagram">
+          <div class="fig-frame"><img src="../assets/img/fl-rig-1x-holes.png" alt="CAD model of a 3D-printed frame with four bushing posts at the rigger hole positions" width="800" height="624" loading="lazy"></div>
+          <figcaption>Fig. 6: The 3D-printed jig that set the four rigger holes square on the master rigger.</figcaption>
+        </figure>
+
+        <h3>Hull-side fixtures</h3>
+        <p>On the boats themselves, I designed bushing bars and drill blocks for the rigger rails, seat rails and foot stops. One set covers single sculls from the super-light to intermediate classes, with separate sets for the heavier singles and the double's cockpit. Each uses steel drill bushings, so every boat in a class gets the same hole pattern.</p>
+
+        <div class="fig-row three">
+          <figure class="cs-figure diagram">
+            <div class="fig-frame"><img src="../assets/img/fl-rail-pilot.png" alt="CAD model of a drill bar with holes for the rigger-rail pilot holes" width="800" height="600" loading="lazy"></div>
+            <figcaption>Fig. 7: Rigger-rail drill bar.</figcaption>
+          </figure>
+          <figure class="cs-figure diagram">
+            <div class="fig-frame"><img src="../assets/img/fl-drillblock-38.png" alt="CAD model of a rectangular drill block with one bushing hole" width="800" height="790" loading="lazy"></div>
+            <figcaption>Fig. 8: Seat-rail drill block.</figcaption>
+          </figure>
+          <figure class="cs-figure diagram">
+            <div class="fig-frame"><img src="../assets/img/fl-footstop-bar.png" alt="CAD model of a drill bar for the foot-stop holes" width="800" height="601" loading="lazy"></div>
+            <figcaption>Fig. 9: Foot-stop drill bar.</figcaption>
+          </figure>
+        </div>
+        <ul>
+          <li>Any rigger fits any boat of its class, so there are no more matched sets.</li>
+          <li>Holes can be drilled <strong>before clearcoat</strong>, so the clearcoat seals them and finished surfaces aren't put at risk.</li>
+          <li>Several labour hours saved per boat.</li>
+        </ul>
+
+        <div class="callout">
+          <span class="eyebrow">What this shows</span>
+          <p>Hands-on manufacturing work: finding where a shop loses time and accuracy, then designing, building and documenting the tooling that fixes it.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="wrap">
+      <a class="next" href="differential-design.html">
+        <div><span>Next project</span><strong>Differential Design for OEM Pursuits</strong></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="titleblock">
+        <div><span>Drawn by</span>K. Elrick</div>
+        <div><span>Title</span>Recycled carbon fin &amp; fixtures</div>
+        <div><span>Rev</span>A</div>
+        <div><span>Date</span>2026-10</div>
+        <div><span>Sheet</span>9 of 10</div>
+      </div>
+      <p class="footnote">Work examples describe my own contributions.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

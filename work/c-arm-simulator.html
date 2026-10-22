@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C-Arm Fluoroscopy Training Simulator | Kai Elrick</title>
+  <meta name="description" content="A 3-axis, stepper-driven, 3D-printed scale C-arm for medical training. Moving the device updates a simulated X-ray image in real time.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kaielrick.github.io/work/c-arm-simulator.html">
+  <meta property="og:image" content="https://kaielrick.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kai Elrick, Mechatronics and Design Engineer: From first principles to tested hardware.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">KE</span>Kai Elrick</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#work" aria-current="page">Work</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#education">Education</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a class="btn btn-ghost btn-sm" href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">← All work</a>
+        <span class="eyebrow">Western University · MSE 3302 Sensors &amp; Actuators · Jan – Apr 2025</span>
+        <h1>C-Arm Fluoroscopy Training Simulator</h1>
+        <p class="cs-lede">A real C-arm X-ray machine weighs 700–1,000 lb, is hard to move, and exposes trainees to radiation. Our team built a 3D-printed scale model with three motorized axes. As it moves, it streams its orientation to software that renders the matching X-ray view of a spine in real time.</p>
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Mechanical &amp; electrical design</dd></div>
+          <div><dt>Type</dt><dd>Team course project</dd></div>
+          <div><dt>Hardware</dt><dd>3 steppers, Arduino Nano ESP32, Bluetooth IMU</dd></div>
+          <div><dt>Tools</dt><dd>SolidWorks, Arduino / C++, 3D printing</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap cs-figure-wrap">
+      <figure class="cs-figure">
+        <img src="../assets/img/c-arm-hero.jpg" alt="The finished C-arm model with its geared arc, sliding table and stepper motors, with the Arduino IDE open on a laptop behind it" width="1600" height="1200">
+        <figcaption>Fig. 1: The working prototype, with the externally geared C-arm, rack-driven table and rotating stand.</figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap cs-body">
+      <aside class="cs-aside">
+        <div class="stats">
+          <div class="stat"><div class="stat-num">3 DOF</div><div class="stat-label">Arc rotation, stand rotation, table travel</div></div>
+          <div class="stat"><div class="stat-num">~11:1</div><div class="stat-label">Scale vs. a clinical C-arm</div></div>
+          <div class="stat"><div class="stat-num">947 g</div><div class="stat-label">Total weight, fully 3D-printed</div></div>
+        </div>
+        <div class="subhead">Skills</div>
+        <ul class="tags">
+          <li class="tag">Stepper control</li><li class="tag">ESP32 / C++</li><li class="tag">Gear design</li>
+          <li class="tag">SolidWorks</li><li class="tag">DFM for 3D printing</li><li class="tag">Control modelling</li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <h2>Deciding what to build</h2>
+        <p>We started by talking to anesthesia residents and anesthesiologists about which C-arm features matter most in training. We scored six candidate features against manufacturability, cost, build time, durability, training value and practicality. The winners were <strong>multiple motorized degrees of freedom</strong>, <strong>preset positions</strong> for standard views and <strong>remote control</strong>. Proximity sensors, a foot pedal and voice control added complexity without enough training value.</p>
+
+        <h2>Mechanical design</h2>
+        <ul>
+          <li><strong>Three axes:</strong> the C-arm rotates through its arc, the whole arm assembly rotates on the stand, and the patient table translates.</li>
+          <li><strong>One gear standard:</strong> every gear uses a 2 mm module and 20° pressure angle, so any gear meshes with any other and sizes change by tooth count alone. The C-arm itself is an external ring gear riding in a dovetail slider.</li>
+          <li><strong>Rack-and-pinion table:</strong> the table slides on a dovetail, chosen for its compact, self-aligning profile. The motor mount height is adjustable and the rack is a separate print, so gear mesh can be set at assembly despite the printer's &gt;0.2 mm tolerance.</li>
+          <li><strong>Designed for printing:</strong> gear teeth were enlarged after small teeth failed to print cleanly, large parts were split to fit the build volume, and the dovetail fits took several print-and-test iterations.</li>
+        </ul>
+
+        <div class="viewer" data-stl="../assets/models/c-arm.stl" data-flip="1">
+          <img class="viewer-poster" src="../assets/img/c-arm-cad.jpg" alt="SolidWorks assembly of the C-arm model" width="898" height="552" loading="lazy">
+          <button class="viewer-btn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+            View in 3D (1.3 MB)
+          </button>
+        </div>
+        <p class="viewer-caption">Fig. 2: The SolidWorks assembly. Load it to rotate and zoom.</p>
+
+        <h2>Electronics and firmware</h2>
+        <p>Three 28BYJ-48 geared steppers drive the axes through ULN2003 drivers from an Arduino Nano ESP32. A Bluetooth IMU on the C-arm streams its orientation to the imaging software, which renders a digitally reconstructed radiograph for that angle.</p>
+        <p>The firmware is built around features a real imaging system needs:</p>
+        <ul>
+          <li><strong>Command interface</strong> over serial: jog, go to a position in mm or degrees, home, zero, report position.</li>
+          <li><strong>Presets</strong> for standard clinical views (AP, lateral, oblique), recalled repeatably.</li>
+          <li><strong>Soft travel limits</strong> on every axis, so the model can't drive into the table or overrun its cables, plus a polled emergency stop.</li>
+          <li><strong>Position memory</strong> in EEPROM, saved after every move and restored at power-up so the system resumes without re-homing.</li>
+        </ul>
+
+        <figure class="cs-figure diagram">
+          <div class="fig-frame"><img src="../assets/img/c-arm-schematic.png" alt="Wiring schematic: three unipolar stepper motors, each driven by a ULN2003 driver with its own USB power input, connected to digital pins on an Arduino Nano ESP32" width="707" height="717" loading="lazy"></div>
+          <figcaption>Fig. 3: Wiring schematic. Each stepper has its own ULN2003 driver and supply, controlled from the Nano ESP32.</figcaption>
+        </figure>
+
+        <div class="fig-row">
+          <figure class="cs-figure">
+            <img src="../assets/img/c-arm-top.jpg" alt="Top view of the model showing the C-arm ring gear, drive pinion and IMU mounted on the arm" width="1200" height="1162" loading="lazy">
+            <figcaption>Fig. 4: The drive pinion on the ring gear, with the IMU mounted on the end of the arm.</figcaption>
+          </figure>
+          <figure class="cs-figure">
+            <img src="../assets/img/c-arm-side.jpg" alt="Side view of the model showing the table rack and the stand" width="973" height="981" loading="lazy">
+            <figcaption>Fig. 5: The table rack and stand from the side.</figcaption>
+          </figure>
+        </div>
+
+        <h2>Modelling the drive</h2>
+        <p>To check the motor choice, we modelled the stepper and load as a second-order system, then used root locus and step response to look at stability, settling time and overshoot. The model confirmed the drive was stable, and showed the trade-off between a fast response and overshoot for a system that values precise positioning.</p>
+
+        <h2>What I'd do next</h2>
+        <ul>
+          <li><strong>Add encoders.</strong> Open-loop steppers lose track if a step is missed or the arm is moved while powered off. Closed-loop feedback would remove that drift.</li>
+          <li><strong>Use a hardware e-stop</strong> on an interrupt instead of a polled command.</li>
+          <li><strong>Replace the breadboard with a PCB.</strong> Loose jumper wires cost us debugging time.</li>
+        </ul>
+
+        <h2>My contribution</h2>
+        <p>I did most of the mechanical and electrical design: the three-axis mechanism, the shared gear standard, the dovetail sliders and the structure in SolidWorks, plus motor, driver and controller selection and the wiring. I also helped write and debug the firmware.</p>
+
+        <div class="callout">
+          <span class="eyebrow">What this shows</span>
+          <p>Taking a device from user interviews to a working mechatronic system: mechanism, motors, sensing, firmware and the trade-offs between them.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="wrap">
+      <a class="next" href="lsd-sizing-tool.html">
+        <div><span>Next project</span><strong>Limited-Slip Differential Sizing Method</strong></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="titleblock">
+        <div><span>Drawn by</span>K. Elrick</div>
+        <div><span>Title</span>C-arm training simulator</div>
+        <div><span>Rev</span>A</div>
+        <div><span>Date</span>2026-10</div>
+        <div><span>Sheet</span>2 of 10</div>
+      </div>
+      <p class="footnote">Work examples describe my own contributions.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+  <script type="module" src="../assets/js/stl-viewer.js"></script>
+</body>
+</html>

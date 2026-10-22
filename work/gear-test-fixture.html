@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modular Bevel Gear Test Fixture | Kai Elrick</title>
+  <meta name="description" content="A modular test fixture for differential bevel gears from 35 to 70 mm sphere radius, compatible with three test stands and rated to 30,000 N·m.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://kaielrick.github.io/work/gear-test-fixture.html">
+  <meta property="og:image" content="https://kaielrick.github.io/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kai Elrick, Mechatronics and Design Engineer: From first principles to tested hardware.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">KE</span>Kai Elrick</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../index.html#work" aria-current="page">Work</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#education">Education</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a class="btn btn-ghost btn-sm" href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#work">← All work</a>
+        <span class="eyebrow">Linamar / McLaren Engineering · 2025–26</span>
+        <h1>Modular Bevel Gear Test Fixture</h1>
+        <p class="cs-lede">Every new differential program needed its own fixture before its gears could be tested. I designed one modular system that holds bevel gears from 35 to 70 mm sphere radius on three different test stands, rated to 30,000 N·m.</p>
+        <dl class="cs-meta">
+          <div><dt>Role</dt><dd>Sole designer, concept to drawings</dd></div>
+          <div><dt>Test stands</dt><dd>2-axis dyno, 3-axis dyno, static impact</dd></div>
+          <div><dt>Validation</dt><dd>FEA, bolted- &amp; keyed-joint calcs</dd></div>
+          <div><dt>Tools</dt><dd>SolidWorks, SolidWorks Simulation</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="wrap cs-figure-wrap">
+      <figure class="cs-figure diagram">
+        <div class="fig-frame"><img src="../assets/img/fixture-section.png" alt="Section view of the fixture: the gear set sits in a nest, which sits in a common carrier bolted between two end plates" width="671" height="706"></div>
+        <figcaption>Fig. 1: Section through the fixture. The gear set (blue/green) sits in a nest made for that gear set; everything around it is shared.</figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap cs-body">
+      <aside class="cs-aside">
+        <div class="stats">
+          <div class="stat"><div class="stat-num">30,000 N·m</div><div class="stat-label">Rated torque</div></div>
+          <div class="stat"><div class="stat-num">35–70 mm</div><div class="stat-label">Gear sphere radius range</div></div>
+          <div class="stat"><div class="stat-num">3</div><div class="stat-label">Test stands from one design</div></div>
+          <div class="stat"><div class="stat-num">SF ≥ 1.3</div><div class="stat-label">Bolted-joint safety factor target</div></div>
+        </div>
+        <div class="subhead">Skills</div>
+        <ul class="tags">
+          <li class="tag">Fixture design</li><li class="tag">FEA</li><li class="tag">Bolted joints</li>
+          <li class="tag">Keyed joints</li><li class="tag">GD&amp;T</li><li class="tag">DFM</li>
+        </ul>
+      </aside>
+
+      <article class="prose">
+        <h2>The problem</h2>
+        <p>Before a new differential goes to production, its bevel gears are tested for strength, fatigue and scoring on dynamometers and an impact stand. Each program had been getting its own fixture for each stand. That meant a new design, new drawings and new machined parts every time, and testing couldn't start until they arrived.</p>
+        <p>Gear sets differ mainly in sphere radius, side gear envelope, cross shaft diameter and spline. Most of each fixture was being designed again from scratch. The goal was one system that could be reused across programs and stands.</p>
+
+        <h2>The idea: a common carrier with a nest per gear set</h2>
+        <p>I proposed a <strong>nested carrier</strong>. A universal carrier and mounts stay the same for every program. Only two small parts are made per gear set: a <strong>nest</strong> that holds the gears at the correct sphere radius, and the <strong>side gear pucks</strong>. An adapter collar lets smaller gear sets use the same carrier. The common mount also includes the lubrication passage every nest needs for dyno testing.</p>
+
+        <figure class="cs-figure diagram dark">
+          <div class="fig-frame"><img src="../assets/img/fixture-exploded.jpg" alt="Exploded view of the fixture showing the end plates, carrier and bolts" width="554" height="308" loading="lazy"></div>
+          <figcaption>Fig. 2: Exploded view: end plates, carrier and the bolted joints that carry torque and gear separating force.</figcaption>
+        </figure>
+
+        <h2>Sizing it</h2>
+        <ul>
+          <li><strong>Torque-carrying bolts:</strong> sized the bolt pattern on each nest to keep a safety factor above 1.3 at the full 30,000 N·m.</li>
+          <li><strong>Separation-force bolts:</strong> the gears push the fixture apart as they carry torque. I calculated that separation load at the highest load case and checked the end cap bolts against it.</li>
+          <li><strong>Stand adapter:</strong> the adapter plate for one dyno only needs that dyno's maximum input torque. I sized its bolts for that load instead of the full rating, which kept the part smaller.</li>
+          <li><strong>Keyed joint:</strong> sized a keyed connection between the inner nest and the outer adapter for the smaller gear sets, using standard keys.</li>
+          <li><strong>Alignment:</strong> concentricity with the dyno shaft comes from piloting features on each major component, with the critical interfaces controlled through GD&amp;T.</li>
+        </ul>
+
+        <h2>Checking it with FEA</h2>
+        <p>I ran structural FEA in SolidWorks Simulation on the highest-load configuration: the full 30,000 N·m on the carrier plus the gears' axial separation forces. A second study loaded the end cap with the peak gear separating force. The initial results showed no major areas of concern. I then produced the fully dimensioned drawings with GD&amp;T and simplified the parts to make them easier to machine.</p>
+
+        <figure class="cs-figure diagram">
+          <div class="fig-frame"><img src="../assets/img/fixture-fea.png" alt="FEA displacement plot of the nest under the highest load case" width="828" height="678" loading="lazy"></div>
+          <figcaption>Fig. 3: Displacement under the highest load case. The maximum is a few hundredths of a millimetre.</figcaption>
+        </figure>
+
+        <h2>Result</h2>
+        <p>I took the design through concept, sizing, FEA and fully detailed drawings as its only designer. One fixture system covers gear sets from 35 to 70 mm sphere radius on all three stands. A new program needs only a nest and pucks instead of a whole new fixture, which cuts fixture cost and lead time.</p>
+        <p>It hadn't been built when my co-op ended, because it wasn't in that year's test budget.</p>
+
+        <div class="callout">
+          <span class="eyebrow">What this shows</span>
+          <p>Designing for a family of parts instead of a single one, and backing it up with real load paths: joints, FEA and drawings ready for the machine shop.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="wrap">
+      <a class="next" href="c-arm-simulator.html">
+        <div><span>Next project</span><strong>C-Arm Fluoroscopy Training Simulator</strong></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="titleblock">
+        <div><span>Drawn by</span>K. Elrick</div>
+        <div><span>Title</span>Modular bevel gear test fixture</div>
+        <div><span>Rev</span>A</div>
+        <div><span>Date</span>2026-10</div>
+        <div><span>Sheet</span>1 of 10</div>
+      </div>
+      <p class="footnote">Work examples describe my own contributions. Customer, program and supplier details are withheld.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

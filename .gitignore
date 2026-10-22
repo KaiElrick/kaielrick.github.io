@@ -1,0 +1,10 @@
+# Local tooling (preview server, Claude settings)
+.claude/
+
+# Raw source photos and project files (web-sized copies live in assets/img)
+photos/
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
